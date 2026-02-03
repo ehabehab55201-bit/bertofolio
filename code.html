@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ملفات الكود | باسم</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #e6eef5);
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 22px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .file-name {
+      font-weight: 600;
+    }
+
+    .actions a {
+      text-decoration: none;
+      margin-right: 10px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .open {
+      background: #38bdf8;
+      color: white;
+    }
+
+    .download {
+      background: #22c55e;
+      color: white;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #64748b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>📂 ملفات المشروع</h1>
+      <p>هنا تقدر تشوف أو تحمّل ملفات الكود الخاصة بالمشروع</p>
+    </header>
+
+    <div class="card">
+      <h2>📄 ملفات HTML</h2>
+      <ul>
+        <li>
+          <span class="file-name">index.html</span>
+          <span class="actions">
+            <a class="open" href="index.html">فتح</a>
+          </span>
+        </li>
+        <li>
+          <span class="file-name">code.html</span>
+          <span class="actions">
+            <a class="open" href="الكارت/مشروع الكارت الذكي/">فتح</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🎨 ملفات CSS</h2>
+      <ul>
+        <li>
+          <span class="file-name">styles.css</span>
+          <span class="actions">
+            <a class="open" href="الكارت/">عرض</a>
+            <a class="download" href="الكارت/" download>تحميل</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ ملفات JavaScript</h2>
+      <ul>
+        <li>
+          <span class="file-name">script.js</span>
+          <span class="actions">
+            <a class="open" href="الكارت/">عرض</a>
+            <a class="download" href="الكارت/" download>تحميل</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <a class="back" href="index.html">⬅️ الرجوع للصفحة الرئيسية</a>
+
+    <footer>
+      © 2026 باسم – Portfolio
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نظام كاشير بسيط - Web (HTML + JS)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter, Noto Sans, Tahoma, sans-serif;background:linear-gradient(180deg,#071029 0%, #071a2a 100%);color:#e6eef6}
+    .app{max-width:1100px;margin:28px auto;padding:20px;display:grid;grid-template-columns:1fr 380px;gap:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px 0;font-size:20px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    button{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#012;cursor:pointer;font-weight:600}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    input,select{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:inherit}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:8px;text-align:right;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    th{color:var(--muted);font-weight:600;font-size:13px}
+    .muted{color:var(--muted);font-size:13px}
+    .inventory-actions{display:flex;gap:8px}
+    .small{font-size:13px;padding:6px 8px}
+    .cart-list{max-height:380px;overflow:auto}
+    .summary{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+    .summary-row{display:flex;justify-content:space-between}
+    .receipt{white-space:pre-wrap;background:#02101a;padding:12px;border-radius:8px;margin-top:10px;font-family:monospace;font-size:13px}
+    .footer{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:12px;font-size:13px}
+    @media(max-width:980px){.app{grid-template-columns:1fr;padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <h1>نظام كاشير بسيط — واجهة ويب</h1>
+      <div class="toolbar">
+        <button id="btn-seed">اضف أصناف تجريبية</button>
+        <button id="btn-show-inv" class="ghost">عرض الأصناف</button>
+        <button id="btn-add-inv" class="ghost">اضافة صنف جديد</button>
+        <button id="btn-clear-cart" class="ghost">افراغ العربة</button>
+      </div>
+
+      <section id="inventoryPanel" style="margin-top:10px;display:none">
+        <h3>المخزن</h3>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="inv-code" placeholder="كود" />
+          <input id="inv-name" placeholder="اسم الصنف" />
+          <input id="inv-price" placeholder="السعر" type="number" step="0.01" />
+          <button id="inv-add" class="small">حفظ</button>
+        </div>
+        <div id="inv-list"></div>
+      </section>
+
+      <section style="margin-top:14px">
+        <h3>اضف للعربة (مسح كود)</h3>
+        <div style="display:flex;gap:8px">
+          <input id="scan-code" placeholder="ادخل كود الصنف ثم Enter" />
+          <input id="scan-qty" type="number" min="1" value="1" style="width:80px" />
+          <button id="scan-add" class="small">اضف</button>
+        </div>
+        <div style="margin-top:10px">
+          <button id="btn-open-inv-modal" class="ghost small">اختر من المخزن</button>
+        </div>
+      </section>
+
+      <section style="margin-top:14px">
+        <h3>الاعدادات</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label class="muted">الضريبة %</label>
+          <input id="tax-percent" type="number" value="14" style="width:100px" />
+          <label class="muted">الخصم %</label>
+          <input id="disc-percent" type="number" value="0" style="width:100px" />
+        </div>
+      </section>
+
+      <section style="margin-top:14px">
+        <h3>العربة</h3>
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="summary">
+          <div class="summary-row"><div class="muted">المجموع الجزئي</div><div id="subTotal">0.00</div></div>
+          <div class="summary-row"><div class="muted">الخصم</div><div id="discountVal">0.00</div></div>
+          <div class="summary-row"><div class="muted">الضريبة</div><div id="taxVal">0.00</div></div>
+          <div class="summary-row" style="font-weight:700;font-size:18px"><div>الاجمالي</div><div id="totalVal">0.00</div></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+          <select id="payment-method"><option value="نقدي">نقدي</option><option value="بطاقة">بطاقة</option></select>
+          <input id="paid-amount" type="number" step="0.01" placeholder="المبلغ المستلم" />
+          <button id="checkout" style="padding:8px 14px">انهاء و دفع</button>
+        </div>
+
+        <div id="receiptArea"></div>
+      </section>
+
+    </div>
+
+    <div class="card">
+      <h1>المخزن السريع</h1>
+      <div id="quickInv"></div>
+      <hr style="border:none;border-top:1px dashed rgba(255,255,255,0.04);margin:12px 0" />
+      <h3>التحكم اليدوي</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="download-receipt" class="ghost">تحميل آخر ايصال</button>
+        <button id="print-receipt" class="ghost">طباعة الايصال</button>
+        <button id="export-inv" class="ghost">تصدير المخزن (JSON)</button>
+        <button id="import-inv" class="ghost">استيراد مخزن</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+
+    <div class="footer">احفظ الملف كـ <strong>cashier_web.html</strong> وافتحه في المتصفح. يعمل بدون خادم.</div>
+  </div>
+
+  <script>
+    // بيانات مبدئية
+    const inventory = [];
+    let cart = [];
+    let lastReceiptText = '';
+
+    // عناصر DOM
+    const invList = document.getElementById('inv-list');
+    const quickInv = document.getElementById('quickInv');
+    const cartList = document.getElementById('cartList');
+    const subTotalEl = document.getElementById('subTotal');
+    const discountValEl = document.getElementById('discountVal');
+    const taxValEl = document.getElementById('taxVal');
+    const totalValEl = document.getElementById('totalVal');
+    const receiptArea = document.getElementById('receiptArea');
+
+    // seed
+    document.getElementById('btn-seed').addEventListener('click', ()=>{
+      if(inventory.length>0){alert('المخزن فيه أصناف بالفعل');return}
+      const samples = [
+        {code:'1001', name:'مياه معدنية 1.5L', price:5.50},
+        {code:'1002', name:'شيبس صغير', price:7.25},
+        {code:'1003', name:'عصير برتقال 1L', price:18.00},
+        {code:'1004', name:'ساندوتش فراخ', price:28.00},
+        {code:'1005', name:'قهوة سريعة', price:12.50}
+      ];
+      samples.forEach(s=>inventory.push(s));
+      renderInventory();renderQuickInv();
+    })
+
+    // toggle inventory panel
+    document.getElementById('btn-show-inv').addEventListener('click', ()=>{
+      const p = document.getElementById('inventoryPanel'); p.style.display = (p.style.display==='none'?'block':'none');
+    })
+    // open add
+    document.getElementById('btn-add-inv').addEventListener('click', ()=>{document.getElementById('inventoryPanel').style.display='block'})
+
+    // add inventory
+    document.getElementById('inv-add').addEventListener('click', ()=>{
+      const code = document.getElementById('inv-code').value.trim();
+      const name = document.getElementById('inv-name').value.trim();
+      const price = parseFloat(document.getElementById('inv-price').value);
+      if(!code||!name||!price){alert('املأ الحقول بشكل صحيح');return}
+      if(inventory.find(i=>i.code===code)){alert('كود موجود مسبقاً');return}
+      inventory.push({code,name,price});
+      document.getElementById('inv-code').value='';document.getElementById('inv-name').value='';document.getElementById('inv-price').value='';
+      renderInventory();renderQuickInv();
+    })
+
+    function renderInventory(){
+      if(inventory.length===0){invList.innerHTML='<div class="muted">لا توجد أصناف بالمخزن</div>';return}
+      let html = '<table><thead><tr><th>كود</th><th>الاسم</th><th>السعر</th><th></th></tr></thead><tbody>';
+      inventory.forEach(it=>{
+        html += `<tr><td style="text-align:right">${it.code}</td><td style="text-align:right">${it.name}</td><td style="text-align:right">${it.price.toFixed(2)}</td><td style="text-align:left"><button data-code="${it.code}" class="small inv-add-btn">اضف</button></td></tr>`
+      })
+      html += '</tbody></table>';
+      invList.innerHTML = html;
+      document.querySelectorAll('.inv-add-btn').forEach(b=>b.addEventListener('click', e=>{
+        const code = e.target.dataset.code; document.getElementById('scan-code').value = code; document.getElementById('scan-qty').value = 1; addScanned();
+      }))
+    }
+
+    function renderQuickInv(){
+      if(inventory.length===0){quickInv.innerHTML='<div class="muted">المخزن فارغ. اضف أصناف.</div>';return}
+      let html = '<div style="display:flex;flex-direction:column;gap:8px">';
+      inventory.forEach(it=>{
+        html += `<div style="display:flex;justify-content:space-between;align-items:center"><div style="text-align:right"><div>${it.name}</div><div class="muted">${it.code} • ${it.price.toFixed(2)}</div></div><div><button class="small quick-add" data-code="${it.code}">اضف</button></div></div>`
+      })
+      html += '</div>';
+      quickInv.innerHTML = html;
+      document.querySelectorAll('.quick-add').forEach(b=>b.addEventListener('click', e=>{document.getElementById('scan-code').value = e.target.dataset.code; document.getElementById('scan-qty').value = 1; addScanned()}))
+    }
+
+    // scan add
+    document.getElementById('scan-add').addEventListener('click', addScanned);
+    document.getElementById('scan-code').addEventListener('keydown', (e)=>{ if(e.key==='Enter') addScanned(); })
+
+    function addScanned(){
+      const code = document.getElementById('scan-code').value.trim();
+      const qty = parseInt(document.getElementById('scan-qty').value)||1;
+      if(!code){alert('ادخل كود');return}
+      const it = inventory.find(i=>i.code===code);
+      if(!it){
+        if(confirm('الصنف غير موجود. تريد اضافته للمخزن؟')){
+          const name = prompt('ادخل اسم الصنف:','صنف جديد');
+          const price = parseFloat(prompt('ادخل سعر الوحدة:','0'));
+          if(name && price){ inventory.push({code,name,price}); renderInventory(); renderQuickInv();}
+          else{alert('القيم غير صحيحة')}
+        }
+        return
+      }
+      const existing = cart.find(l=>l.item.code===code);
+      if(existing){ existing.qty += qty; } else { cart.push({item:it, qty:qty}); }
+      document.getElementById('scan-code').value=''; document.getElementById('scan-qty').value=1;
+      renderCart();
+    }
+
+    function renderCart(){
+      if(cart.length===0){cartList.innerHTML='<div class="muted">العربة فارغة</div>'; updateSummary(); return}
+      let html = '<table><thead><tr><th>#</th><th>الاسم</th><th>كمية</th><th>سعر</th><th>المجموع</th><th></th></tr></thead><tbody>';
+      cart.forEach((ln,idx)=>{
+        html += `<tr><td style="text-align:right">${idx+1}</td><td style="text-align:right">${ln.item.name}</td><td style="text-align:right"><input style="width:70px" type="number" min="1" data-idx="${idx}" class="cart-qty" value="${ln.qty}"/></td><td style="text-align:right">${ln.item.price.toFixed(2)}</td><td style="text-align:right">${(ln.item.price*ln.qty).toFixed(2)}</td><td style="text-align:left"><button data-idx="${idx}" class="small remove-item">حذف</button></td></tr>`
+      })
+      html += '</tbody></table>';
+      cartList.innerHTML = html;
+      document.querySelectorAll('.remove-item').forEach(b=>b.addEventListener('click', e=>{ const i=parseInt(e.target.dataset.idx); cart.splice(i,1); renderCart(); }))
+      document.querySelectorAll('.cart-qty').forEach(inp=>inp.addEventListener('change', e=>{ const i = parseInt(e.target.dataset.idx); const v = parseInt(e.target.value)||1; cart[i].qty = v; renderCart(); }))
+      updateSummary();
+    }
+
+    function updateSummary(){
+      const subtotal = cart.reduce((s,ln)=> s + ln.item.price*ln.qty, 0);
+      const discPercent = parseFloat(document.getElementById('disc-percent').value)||0;
+      const taxPercent = parseFloat(document.getElementById('tax-percent').value)||0;
+      const discount = subtotal * (discPercent/100);
+      const taxedBase = subtotal - discount;
+      const tax = taxedBase * (taxPercent/100);
+      const total = taxedBase + tax;
+      subTotalEl.textContent = subtotal.toFixed(2);
+      discountValEl.textContent = discount.toFixed(2);
+      taxValEl.textContent = tax.toFixed(2);
+      totalValEl.textContent = total.toFixed(2);
+    }
+
+    // settings change
+    document.getElementById('disc-percent').addEventListener('change', updateSummary);
+    document.getElementById('tax-percent').addEventListener('change', updateSummary);
+
+    document.getElementById('btn-clear-cart').addEventListener('click', ()=>{ if(confirm('افراغ العربة؟')){ cart=[]; renderCart(); } })
+
+    // checkout
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      if(cart.length===0){alert('العربة فارغة');return}
+      const subtotal = cart.reduce((s,ln)=> s + ln.item.price*ln.qty, 0);
+      const discPercent = parseFloat(document.getElementById('disc-percent').value)||0;
+      const taxPercent = parseFloat(document.getElementById('tax-percent').value)||0;
+      const discount = subtotal * (discPercent/100);
+      const taxedBase = subtotal - discount;
+      const tax = taxedBase * (taxPercent/100);
+      const total = taxedBase + tax;
+      const paid = parseFloat(document.getElementById('paid-amount').value)||0;
+      const pm = document.getElementById('payment-method').value;
+      if(paid < total){ if(!confirm('المبلغ المدفوع أقل من الاجمالي. اتمام العملية؟')) return }
+
+      // build receipt text
+      const now = new Date();
+      let txt = '';
+      txt += '===== فاتورة بيع =====\n';
+      txt += `التاريخ: ${now.toLocaleString('ar-EG')}\n\n`;
+      txt += 'No | الكود | الاسم | كمية | سعر | المجموع\n';
+      txt += '---------------------------------------------\n';
+      cart.forEach((ln,idx)=>{
+        txt += `${idx+1} | ${ln.item.code} | ${ln.item.name} | ${ln.qty} | ${ln.item.price.toFixed(2)} | ${(ln.item.price*ln.qty).toFixed(2)}\n`;
+      });
+      txt += '---------------------------------------------\n';
+      txt += `المجموع الجزئي: ${subtotal.toFixed(2)}\n`;
+      txt += `الخصم (${discPercent}%): -${discount.toFixed(2)}\n`;
+      txt += `الضريبة (${taxPercent}%): ${tax.toFixed(2)}\n`;
+      txt += `الاجمالي: ${total.toFixed(2)}\n`;
+      txt += `طريقة الدفع: ${pm}\n`;
+      txt += `المبلغ المدفوع: ${paid.toFixed(2)}\n`;
+      txt += (paid - total >=0) ? `الباقي: ${(paid-total).toFixed(2)}\n` : `المبلغ الناقص: ${(total-paid).toFixed(2)}\n`;
+      txt += '================ شكراً لتسوقكم ================';
+
+      // display receipt
+      receiptArea.innerHTML = `<div class="receipt">${escapeHtml(txt)}</div>`;
+      lastReceiptText = txt;
+
+      // offer download
+      downloadTextFile(txt, `receipt_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.txt`);
+
+      // clear cart
+      cart = [];
+      renderCart();
+      document.getElementById('paid-amount').value='';
+    })
+
+    // helpers
+    function pad(n){ return n.toString().padStart(2,'0') }
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>') }
+    function downloadTextFile(text, filename){ const blob = new Blob([text], {type:'text/plain'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+    document.getElementById('download-receipt').addEventListener('click', ()=>{
+      if(!lastReceiptText){alert('لا يوجد ايصال للتحميل');return}
+      const now = new Date(); downloadTextFile(lastReceiptText, `receipt_last_${now.getTime()}.txt`);
+    })
+
+    document.getElementById('print-receipt').addEventListener('click', ()=>{
+      if(!lastReceiptText){alert('لا يوجد ايصال للطباعة');return}
+      const w = window.open('', '_blank'); w.document.write('<pre style="font-family:monospace">'+lastReceiptText+'</pre>'); w.document.close(); w.print();
+    })
+
+    // export/import inventory
+    document.getElementById('export-inv').addEventListener('click', ()=>{
+      if(inventory.length===0){alert('المخزن فارغ');return}
+      downloadTextFile(JSON.stringify(inventory, null, 2), 'inventory_export.json');
+    })
+    document.getElementById('import-inv').addEventListener('click', ()=>{ document.getElementById('import-file').click(); })
+    document.getElementById('import-file').addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(!f) return; const reader = new FileReader(); reader.onload = ()=>{
+        try{ const data = JSON.parse(reader.result); if(Array.isArray(data)){ data.forEach(d=>{ if(d.code && d.name && d.price) inventory.push(d) }); renderInventory(); renderQuickInv(); alert('تم الاستيراد'); } else alert('ملف غير صالح'); }
+        catch(err){ alert('قراءة الملف فشلت') }
+      }; reader.readAsText(f);
+    })
+
+    // initial render
+    renderInventory(); renderQuickInv(); renderCart();
+
+  </script>
+</body>
+</html>

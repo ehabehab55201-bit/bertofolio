@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> أحفاد الرسول  </title>
+        <link rel="shortcut icon" href="سنتر.jpeg" type="image/x-icon">
+    <link rel="shortcut icon" href="سنتر.jpeg" type="image/x-icon">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background: url(سنتر.jpeg) no-repeat center center fixed;
+        }
+
+        /* Header */
+        .header {
+            background: color(srgb red green rgba(0, 0, 255, 0.288)) ;
+            color: rgb(247, 1, 1);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.438);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 59, 114, 0), rgba(42, 82, 152, 0)),
+                        url('https://pin.it/6J8zqnkOk');
+            background-size: cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.445);
+            color: #ffd700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* Social Buttons */
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .social-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgb(0, 0, 0);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+        }
+
+        .facebook-btn {
+            background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+            color: rgb(255, 255, 255);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.76);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0);
+            margin: 40px 0;
+            border-radius: 15px;
+            box-shadow: 0 1px 10px rgb(251, 255, 0);
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, #f8f9ff41 0%, #0bbe4100 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #002df8;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgb(252, 214, 2);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 0, 0, 0.555);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(3, 247, 194, 0.932);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #0755e7;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #0d51ce;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card p {
+            text-align: center;
+            line-height: 1.6;
+            color: #000000;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d9ff00;
+        }
+
+        .about-image {
+            text-align: center;
+            font-size: 8rem;
+            color: #1e3b72f6;
+            opacity: 0.8;
+        }
+
+        /* Teachers Section */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.205);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.267);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgb(0, 0, 0);
+        }
+
+        .teacher-avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #1e3c74 0%, #2a5298 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgb(255, 255, 255);
+        }
+
+        .teacher-name {
+            color: #1e3b72;
+            font-size: 2.4rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .teacher-role {
+            color: #000000;
+            font-size: 2rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 90px;
+            margin-top: 90px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0);
+            padding: 20px;
+            border-radius: 155px;
+            box-shadow: 0 5px 10px rgb(255, 251, 0);
+            text-align: center;
+        }
+
+        .contact-item i {
+            font-size: 3rem;
+            color: #015aff;
+            margin-bottom: 50px;
+        }
+
+        .contact-item h3 {
+            color: #0059ff;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #000000 0%, #154392 100%);
+            color: rgb(255, 255, 255);
+            padding: 40px 10px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-image {
+                font-size: 4rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .teacher-card, .contact-item {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #25d366;
+            color: rgb(255, 255, 255);
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.6);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 4px 15px rgba(37, 211, 101, 0.616); }
+            50% { box-shadow: 0 4px 25px rgba(37,211,102,0.7); }
+            100% { box-shadow: 0 4px 15px rgba(37,211,102,0.4); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> أحفاد الرسول
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن المركز</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#teachers">فريق التدريس</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1><i class="fas fa-star"></i> أحفاد الرسول <i class="fas fa-star"></i></h1>
+            <p class="subtitle"> تعليم - ميس عبير السويفي و العديد من المدريسن</p>
+            <p class="subtitle">إشراف  - المهندسة مي احمد</p>
+            <p class="description">
+                مركز تعليمي متميز يقدم خدمات تعليمية شاملة من مرحلة الحضانة إلى الصف الثالث الإعدادي
+                <br>
+                بإشراف نخبة من المدرسين المتخصصين في كل مادة
+            </p>
+
+            <div class="social-buttons">
+                <a href="https://wa.me/201010914850" class="social-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> واتساب المهندسةمي
+                </a>
+                <a href="https://wa.me/201017259057" class="social-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> واتساب مس عبير
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61571357952898&mibextid=ZbWKwL" class="social-btn facebook-btn" target="_blank">
+                    <i class="fab fa-facebook"></i> فيسبوك المركز
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">عن مركز أحفاد الرسول</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        مركز أحفاد الرسول للإشراف والتعليم هو منارة تعليمية متميزة تحت إشراف ميس عبير السويفي،
+                        نقدم خدمات تعليمية شاملة ومتميزة لجميع المراحل من الحضانة وحتى الصف الثالث الإعدادي.
+                    </p>
+                    <p>
+                        يضم المركز نخبة من المدرسين المتخصصين في كل مادة، بالإضافة إلى المهندسة مي أحمد
+                        المتخصصة في تأسيس اللغة الإنجليزية ومادة التكنولوجيا، مما يضمن حصول الطلاب على
+                        تعليم عالي الجودة وفقاً لأحدث الأساليب التعليمية.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-mosque"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا التعليمية</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>مرحلة الحضانة</h3>
+                    <p>تأسيس الأطفال في مرحلة مبكرة بأساليب تعليمية حديثة ومتطورة تناسب أعمارهم</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>المرحلة الابتدائية</h3>
+                    <p>تعليم شامل لجميع مواد المرحلة الابتدائية مع التركيز على بناء أساس قوي للطلاب</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>المرحلة الإعدادية</h3>
+                    <p>إعداد الطلاب للمرحلة الثانوية من خلال تدريس متخصص وشامل حتى الصف الثالث الإعدادي</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>تأسيس الإنجليزية</h3>
+                    <p>تأسيس قوي في اللغة الإنجليزية مع المهندسة مي أحمد المتخصصة في تعليم الإنجليزية</p>
+                    <span class="span"> اضغط هنا لمشاهده الفيديو <a href=" https://youtu.be/g4sRsXy5nWQ?si=h9LQ4fMVwW4SgRyi"> اضغط هنا</a></span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>مادة التكنولوجيا</h3>
+                    <p>تعليم مادة التكنولوجيا الحديثة مع المهندسة مي أحمد لمواكبة التطور التقني</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>مدرسين متخصصين</h3>
+                    <p>فريق من المدرسين المتخصصين في كل مادة لضمان جودة التعليم وتحقيق أفضل النتائج</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section class="section" id="teachers">
+        <div class="container">
+            <h2 class="section-title">فريق التدريس المتميز</h2>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="teacher-name">ميس عبير السويفي</div>
+                    <div class="teacher-role">مديرة المركز والإشراف العام</div>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="teacher-name">المهندسة مي أحمد</div>
+                    <div class="teacher-role">تأسيس الإنجليزية ومادة التكنولوجيا</div>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="teacher-name">فريق المدرسين</div>
+                    <div class="teacher-role">متخصصون في كل مادة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>العنوان</h3>
+                    <p>الخصوص - نفق عثمان - شارع جمال عبد الناصر<br>
+                    بجوار الجامع السعودي ومسجد الصحابة أو دكتور منصور</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>واتساب</h3>
+                    <p>
+                        <a href="https://wa.me/201010914850" style="color: #25d366; text-decoration: none;">01010914850</a>
+                        <br>
+                        <a href="https://wa.me/201017259057" style="color: #25d366; text-decoration: none;">01017259057</a>
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-facebook"></i>
+                    <h3>فيسبوك</h3>
+                    <p>
+                        <a href="https://www.facebook.com/profile.php?id=61571357952898&mibextid=ZbWKwL"
+                           style="color: #1876f2; text-decoration: none;" target="_blank">
+                           تابعنا على فيسبوك
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 مركز أحفاد الرسول للإشراف والتعليم - جميع الحقوق محفوظة </p>
+            <p>تم التطوير بعناية لخدمة التعليم المتميز</p>
+            <p>تم التطوير بواسطه نيوكود NewCode</p>
+            <a href="https://wa.me/201152088314" style="color: #25d366; text-decoration: none;">تواصل مع شركه نيوكود NewCode</a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201010914850" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for smooth scrolling -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, rgba(30,60,114,0.95) 0%, rgba(42,82,152,0.95) 100%)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card, .teacher-card, .contact-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
